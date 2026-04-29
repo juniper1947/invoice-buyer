@@ -1988,30 +1988,14 @@
     };
 
     const shareInvoice = async () => {
-      const invoiceText = composeInvoiceBody();
-      const subject = `Invoice ${elements.invoiceId.value.trim() || 'Draft'} - ${getRecipientDisplayName() || 'Client'}`;
-      try {
-        if (navigator.share) {
-          await navigator.share({
-            title: subject,
-            text: invoiceText,
-          });
-          showToast('Invoice summary shared');
-          return;
-        }
-      } catch (error) {
-        // fallback to clipboard below
-      }
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(`${subject}\n\n${invoiceText}`);
-          showToast('Invoice summary copied');
-          return;
-        }
-      } catch (error) {
-        // continue to final fallback
-      }
-      showToast('Share is not available on this device');
+      const supportUrl = (
+        document.getElementById('supportButtonBuyer')?.href
+        || document.getElementById('supportButton')?.href
+        || 'https://mail.google.com/mail/?view=cm&fs=1&to=manilacreatives.store@gmail.com&su=Invoice%20Studio%20Support'
+      );
+      const opened = window.open(supportUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) window.location.href = supportUrl;
+      showToast('Opening support');
     };
 
 	    const composeInvoiceBody = () => {
